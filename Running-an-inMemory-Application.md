@@ -28,6 +28,6 @@
 
 ## Testing
 
-* See [Testing](Testing.md)
+* See [Testing](Testing)
 
 **Parent topic:** [Running an Application](Running%20an%20Application)

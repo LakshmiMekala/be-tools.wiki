@@ -52,5 +52,5 @@
 
     After successful mounting, PVCs on EFS are available for uploading files.
 
-**Next Topic**: Continue to [RMS Deployments](Running-on-RMS.md)
+**Next Topic**: Continue to [RMS Deployments](Running-on-RMS)
 

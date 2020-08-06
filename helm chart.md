@@ -78,7 +78,7 @@ The command removes all the Kubernetes components associated with the chart
 
 ## Testing
 
-* See [Testing](Testing.md)
+* See [Testing](Testing)
 
 ## Additional Information
 
