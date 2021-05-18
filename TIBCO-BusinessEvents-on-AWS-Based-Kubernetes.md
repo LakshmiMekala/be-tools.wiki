@@ -13,10 +13,12 @@ You can run any TIBCO BusinessEvents application on Microsoft AWS based Kubernet
 
 Create an Amazon RDS based instance and configure it to connect to a TIBCO BusinessEvents supported database \(Oracle, MySQL, DB2, and so on\).
 
-    For configuration details, see [Amazon RDS documentation](https://aws.amazon.com/documentation/rds/).    
+For configuration details, see [Amazon RDS documentation](https://aws.amazon.com/documentation/rds/).    
 
 
 ## Setup EFS file system
 
-* Create an EFS file system [here](AWS-EFS-file-system)
-* If you are using efs csi driver for connection between aws cluster and EFS, refer to efs csi driver page of [Create an Amazon EFS file system](https://docs.aws.amazon.com/eks/latest/userguide/efs-csi.html#efs-create-filesystem) section and follow the instructions.
+* If you want to use [EFS CSI driver](https://github.com/kubernetes-sigs/aws-efs-csi-driver) to provision PersistenceVolumes, follow [AWS steps](https://docs.aws.amazon.com/eks/latest/userguide/efs-csi.html#efs-create-filesystem)  to create EFS file system
+
+* If you want to use efs-provisioner to provision PersistenceVolumes, follow steps to create [EFS file system](AWS-EFS-file-system)
+
