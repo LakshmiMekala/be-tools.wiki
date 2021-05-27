@@ -16,6 +16,22 @@ Create an Amazon RDS based instance and configure it to connect to a TIBCO Busin
 For configuration details, see [Amazon RDS documentation](https://aws.amazon.com/documentation/rds/).    
 
 
+## Application data persistence
+
+BE Helm chart deployment on aws now supports persistencevolume as dynamic and static Provisioning.
+
+**AWS EKS cluster** supports both static and dynamic Provisioning. In the Helm values.yaml user need to update below values in values.yaml file
+* cpType: aws
+* pvProvisioningmode: static/dynamic        
+    * when set to dynamic,and  storageclass as empty , we will create new storageclass with `<helm-releasename>-be-sc`
+    * storageclass: efs-sc, we will assume given storageclass:efs-sc already exists in the cluster.
+
+**AWS EKS Fargate cluster** supports only static provisioning. In the Helm values.yaml user need to update below values in values.yaml file
+* cpType: aws
+* pvProvisioningmode: static 
+* storageclass:         # set to empty                
+
+
 ## Setup EFS file system
 
 * If you want to use [EFS CSI driver](https://github.com/kubernetes-sigs/aws-efs-csi-driver) to provision PersistenceVolumes, follow [AWS steps](https://docs.aws.amazon.com/eks/latest/userguide/efs-csi.html#efs-create-filesystem)  to create EFS file system
