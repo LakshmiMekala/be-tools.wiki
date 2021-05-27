@@ -25,12 +25,12 @@ BE Helm chart deployment on aws now supports persistencevolume as dynamic and st
 * pvProvisioningmode: static/dynamic        
     * when set to dynamic,and  storageclass as empty , we will create new storageclass with `<helm-releasename>-be-sc`
     * when set to dynamic, and storageclass: efs-sc, we will assume given storageclass:efs-sc already exists in the cluster.
-    * when set to static storageclass is ignored, as storageclass is not required for static provisioning
+    * when set to static, storageclass is ignored, as storageclass is not required for static provisioning
 
 **AWS EKS Fargate cluster** supports only static provisioning. In the Helm values.yaml user need to update below values in values.yaml file
 * cpType: aws
 * pvProvisioningmode: static 
-     * when set to static storageclass is ignored, as storageclass is not required for static provisioning               
+     * when set to static, storageclass is ignored, as storageclass is not required for static provisioning               
 
 
 ## Setup EFS file system
