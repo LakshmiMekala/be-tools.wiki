@@ -32,6 +32,10 @@ BE Helm chart deployment on aws now supports persistencevolume as dynamic and st
 * pvProvisioningmode: static 
      * when set to static, storageclass is ignored, as storageclass is not required for static provisioning               
 
+Note: User need to create folders inside efs file system for pvProvisioningmode: static as per below fashion
+* For logs folder names are- applog, rms-applog, tea-applog
+* For store folder names are - store, rms-store
+* For rms folder names are - security, notify, webstudio, shared
 
 ## Setup EFS file system
 
