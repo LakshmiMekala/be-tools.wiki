@@ -11,7 +11,6 @@
   * [Config Provider Framework](Config-Provider-Framework)
     * [GV Providers](gv-providers)
     * [Certificate Providers](cert-manager)
-    * [Order of Global Variables](GlobalVariables)
   * [Multihost Clustering on AWS EC2 Using Docker](Setting-Up-BusinessEvents-Multihost-Clustering-on-Amazon-EC2-Instances-Using-Docker)
 * [Kubernetes](Kubernetes)
   * [Cluster Setup](TIBCO-BusinessEvents-on-Kubernetes)

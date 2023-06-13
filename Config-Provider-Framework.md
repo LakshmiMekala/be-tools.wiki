@@ -2,10 +2,12 @@
 
 TIBCO BusinessEvents be-tools now supports custom config provider framework which can be implemented as per user requirements. Currently, global variable providers and certificate providers are made available.
 
-While building the BE application image, use `--config-provider` flag to select config provider type - `gvhttp`, `gvconsul`, `gvcyberark` ,`cmcncf` OR `custom name`. To add more than one GV use comma separated format ex: `"gvconsul,gvhttp"`. While using multiple config providers if same key/value pair present in gvs then key/value pair from last mentioned gv is considered. More details are available in their respective sections below.
+While building the BE application image, use `--config-provider` flag to select config provider type - `gvhttp`, `gvconsul`, `gvcyberark` ,`cmcncf` OR `custom name`. To add more than one config provider use comma separated format ex: `"gvconsul,gvhttp"`. </br>
+
+
 Config provider types that are prefixed with `gv` are gv providers and ones prefixed with `cm` are certificate providers
 
 * [GV Providers](gv-providers)
-* [Certificate Providers](cert-manager)
+* [Certificate Providers](cert-manager) 
 
 **Parent Topic:** [Containerize TIBCO BusinessEvents](Containerize-TIBCO-BusinessEvents)

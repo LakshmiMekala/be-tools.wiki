@@ -1,45 +1,46 @@
-<!-- BusinessEvents applications deployed on cloud platform now supports SSL certificates created from `cncf certificate manager` and `azure key vault certificates` can be pulled and converted to unique keystore.jks and truststore.jks files as required in trustfolder(/opt/tibco/be/certstore) at container runtime before be-engine startup. -->
-
-For BusinessEvents applications configured with ssl,below listed features converts the certificates to unique keystore.jks and truststore.jks before be-engine startup . 
+For BusinessEvents applications configured with ssl,certificate manager converts the certificates to single keystore.jks and truststore.jks before be-engine startup. 
 
 * All Certificates are made available in path `/opt/tibco/be/certstore`
 
 This feature is supported for below listed config providers
 
 * [cmcncf](#cmcncf) Use this if you have certificates created from cncf-cert manager and stored as secrets in kubernetes
-* [custom/cmazure](#cmazure) Use this feature, if certificates are created in Azure Key Valut with certificate type as `pem`
+* [custom](#custom) Use this type to provide custom implementation for certificate manager of your choice </br>
+
+
+**Note:** This feature is currently supported for linux based containers.
 
 ### CMCNCF
 
-From the Kubernetes CNCF cert manager- aws and gcp are currently supported
+CNCF cert manager supports aws and gcp for kubernetes
 
 #### Pre-requisites
 
 #### CNCF AWS Setup
 
 * Generate policy with the CA ARN + attach the policy to EKS cluster roles
-* Install [cert-manager](https://cert-manager.io/docs/getting-started/) using helm chart / kubectl - into the k8s cluster
-* Install CNCF provided [AWS private CA Issuer](https://github.com/cert-manager/aws-privateca-issuer) - into the k8s cluster
-* Install CA cluster issuer - by using yaml (CA ARN + Region) - into the k8s cluster
-* Create cert using yaml -> o/p: generates cert and stores into a k8s secret
+* Install [cert-manager](https://cert-manager.io/docs/getting-started/) using helm chart / kubectl - into the kubernetes cluster
+* Install CNCF provided [AWS private CA Issuer](https://github.com/cert-manager/aws-privateca-issuer) - into the kubernetes cluster
+* Install CA cluster issuer - by using yaml (CA ARN + Region) - into the kubernetes cluster
+* Create certificate using yaml which generates cert and stores into a kubernetes secret
 
 #### CNCF GCP Setup
 
-* Create K8s cluster and enable workload identity
-* Create service account and add privateca pools bindings policy to service account
-* Bind k8s service account with kubernetes cluster
-* Install [cert-manager](https://cert-manager.io/docs/getting-started/) using helm chart / kubectl - into the k8s cluster
-* Install CNCF provided [gcp-cas-issuer](https://github.com/jetstack/google-cas-issuer) - into the k8s cluster
+* Create kubernetes cluster and enable workload identity
+* Create service account and add privateca pools binding policy to service account
+* Bind kubernetes service account with kubernetes cluster
+* Install [cert-manager](https://cert-manager.io/docs/getting-started/) using helm chart / kubectl - into the kubernetes cluster
+* Install CNCF provided [gcp-cas-issuer](https://github.com/jetstack/google-cas-issuer) - into the kubernetes cluster
 
 ### Procedure
 
-* Install CA cluster issuer - by using yaml (projectId + CA pool Id + Region) - into the k8s cluster
-* Create cert using yaml -> o/p: generates certificate and stores into a k8s secret
+* Install CA cluster issuer - by using yaml (projectId + CA pool Id + Region) - into the kubernetes cluster
+* Create certificate using yaml which generates certificate and stores into a kubernetes secret
 * Add secret created in issue certificate step under certificates section in values.yaml file and deploy BE Helm chart
 
 ### Build
 
-To select this provider type, pass `cmcncf` to --config-provider flag while building the BE application image.
+To select this provider type, pass `cmcncf` to --config-provider flag while building the BE application image.</br>
 Sample:
 
 ```sh
@@ -67,19 +68,38 @@ docker run \
 -p 8108:8108 --name=fdapp fdapp:latest
 ```
 
-### cmazure
+## Custom
 
-* Can find the cmazure in custom folder of config providers
+### Implementation
+To add a custom certificate provider, create a new folder under `be-tools/cloud/docker/configproviders/custom/` and name it as per your choice - lets say `CUSTOM_PROVIDER`. Provide implementation as per below instructions:
+
+1. Add `be-tools/cloud/docker/configproviders/custom/CUSTOM_PROVIDER/setup.sh`  This gets invoked by the framework during BE application docker build. Provide logic to download required packages & setup environment needed for the config provider.
+2. Add `be-tools/cloud/docker/configproviders/custom/CUSTOM_PROVIDER/run.sh`  This gets invoked by the framework during run time. Provide logic to fetch certificates and converts them into required keystore/truststore jks files 
+
+### Build
+To select this provider type, pass `CUSTOM_PROVIDER` to --config-provider flag while building the BE application image.
+Sample:
+```sh
+./build_image.sh \
+-i app \
+-s /home/user/tibco/installers \
+--config-provider CUSTOM_PROVIDER \
+-t fdcustom:latest
+```
+
+### Example - custom/cmazure
+
+*  This implementation is supported for certificates that are created in Azure Key Vault with certificate type as `pem`
 
 #### Pre-requisites
 
 * Azure account with key vault access
 * Create a certificate in keyvault with cert type as pem
-* For azure cli, azure service principal credentials
+* Azure service principal credentials
 
 ### Build
 
-To select this provider type, pass `cmazure` to --config-provider flag while building the BE application image.
+To select this provider type, pass `cmazure` to --config-provider flag while building the BE application image.</br>
 Sample:
 
 ```sh
