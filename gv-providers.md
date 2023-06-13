@@ -1,4 +1,4 @@
-#### Config provider Framework supports following types of GV providers:
+## Config provider Framework supports following types of GV providers:
 
 1. [GVHTTP](#gvhttp) - Use this type when end-store has an http based API to access it. Example: AWS S3, Azure Blob, github, etc...
 2. [GVConsul](#gvconsul) - Use this type when end-store is Consul
