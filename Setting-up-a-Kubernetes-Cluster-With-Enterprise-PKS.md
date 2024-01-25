@@ -37,7 +37,7 @@ You can run TIBCO BusinessEvents application on [VMware Tanzu Kubernetes Grid In
 * * Configuring an Azure Load Balancer for the TKGI API
 * * Setting Up Tanzu Kubernetes Grid Integrated Edition Admin Users on Azure
 
-## Azure TKGI Infrastructure Resources diagram
+## TKGI on Azure Infrastructure Resources diagram
 ![TKGI Resource Maapings](TKGI_resource_mappings.jpg)
 
 **Note**: 
@@ -63,12 +63,6 @@ This section provisions new Kubernetes cluster using the TKGI you have created i
 
 * How to deploy TIBCO BusinessEvents application is available [here](Deployments)
 
-**Note:**
-* If you have configured cluster successfully, nodes list will be displayed in the terminal output. 
-
-* Microsoft Azure provides two storage options for [persistent volumes](https://learn.microsoft.com/en-us/azure/aks/azure-csi-disk-storage-provision)
-    -   *Azure Disks* - Available for access to single node with the ReadWriteOnce privilege.
-    -   *Azure Files* - Available for access to multiple nodes and pods, user need to provide Azure storage account to new storage class and provision pv and pvc's.
 
 
 ## Delete TKGI Setup
