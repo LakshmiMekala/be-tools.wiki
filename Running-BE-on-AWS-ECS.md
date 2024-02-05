@@ -69,14 +69,14 @@ For Shared Nothing application follow:
 ### Cluster with Ignite Cache
 
 | Task Def Name | Container name | Environment | Service Name  | No of Replicas |
-| ------------- | ------------- | ------------- | ------------- | ------------- |
+| ------------- | ------------- | ------------- | ------------- | :-------------: |
 | becacheignite | cache | IGNITE_DISCOVER_URL=becache<br>nodeservice.local<br> PU=cache*<br> FTL/REALM_SERVER=http://<FTL_SERV<br>ER_IP>:<FTL_PORT>** | becacheignite | >=1 | 
 | beinfignite  | inference | IGNITE_DISCOVER_URL=becache<br>nodeservice.local<br> PU=default*<br> FTL/REALM_SERVER=http://<FTL_SERV<br>ER_IP>:<FTL_PORT>** | beinfignite  | >=1 | 
 
 ### Cluster with FTL Cache
 
 | Task Def Name | Container name | Environment | Service Name  | No of Replicas |
-| ------------- | ------------- | ------------- | ------------- | ------------- |
+| ------------- | ------------- | ------------- | ------------- | :-------------: |
 | becacheftl | cache | PU=cache*<br> FTL/REALM_SERVER=http://<FTL_SERV<br>ER_IP>:<FTL_PORT>** | becacheftl | >=1 | 
 | beinferenceftl  | inference |  PU=default*<br> FTL/REALM_SERVER=http://<FTL_SERV<br>ER_IP>:<FTL_PORT>** | beinferenceftl  | >=1 | 
 
@@ -100,13 +100,13 @@ Hit the application using the below url:
 Create RMS task and service using the below table:
 
 | Task Def Name | Container name | Environment | Service Name  | No of Replicas | Container Path |
-| ------------- | ------------- | ------------- | ------------- | ------------- | :-------------: |
+| ------------- | ------------- | ------------- | ------------- | :-------------: | ------------- |
 | rms  | rms | PU=default* | rmsservice  | >=1 | /opt/tibco/be/6.1/rms/shared/ | 
 
 Create BE application task and service using the below table:
 
 | Task Def Name | Container name | Environment | Service Name  | No of Replicas | Container Path |
-| ------------- | ------------- | ------------- | ------------- | ------------- | :-------------: |
+| ------------- | ------------- | ------------- | ------------- | :-------------: | ------------- |
 | beinf  | inference | PU=default* | beinfservice  | >=1 | /opt/tibco/be/6.1/rms/shared/ |
 
 #### Test RMS Application
