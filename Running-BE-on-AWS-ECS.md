@@ -26,7 +26,7 @@ Table of Contents:
 Note: Create all the tasks and services below with network as "awsvpc"
 
 ### Running BE application
-* Create Tasks in the ECS.Use the respective Business events container image and add the container ports. The task names and environment variable values to the containers are given in the tables.
+* Create Task definitions in the ECS.Use the respective Business events container image and add the container ports. The task definition names and environment variable values to the containers are given in the tables.
 * Create Services in ECS cluster with the respective tasks.The service names are given in the tables.
 * While creating BE Cache node service enable the [Service Discovery](#Service-Discovery).
 * While creating the BE Inference Service, select the application load balancer.Create Load Balancer and target groups [from here](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/create-application-load-balancer.html)
@@ -55,30 +55,30 @@ For Shared Nothing application follow:
 
 ### Unclustered
 
-| Task Name | Container name | Environment | Service Name  | Number of Service Instances |
-| ------------- | ------------- | ------------- | ------------- | ------------- |
-| beinferencenodetask  | inference-node | PU=default* | beinferencenodeservice  | >=1 | 
+| Task Def Name | Container name | Environment | Service Name  | No of Replicas |
+| ------------- | ------------- | ------------- | ------------- | :-------------: |
+| beinmem  | inference | PU=default* | beinmemsvc  | >=1 | 
 
-### Cluster with Activespaces cache
+### Cluster with Activespaces(2.X) cache
 
-| Task Name | Container name | Environment | Service Name  | Number of Service Instances |
-| ------------- | ------------- | ------------- | ------------- | ------------- | 
-| becachenodetask | cache-node | AS_DISCOVER_URL=tcp://becachenodeservice.local:50000 PU=cache* | becachenodeservice | >=1 | 
-| beinferencenodetask  | inference-node | AS_DISCOVER_URL=tcp://becachenodeservice.local:50000 PU=default*  | beinferencenodeservice  | >=1 | 
+| Task Def Name | Container name | Environment | Service Name  | No of Replicas |
+| ------------- | ------------- | ------------- | ------------- | :-------------: | 
+| becacheas2 | cache | AS_DISCOVER_URL=tcp://becache<br>nodeservice.local:50000 <br> PU=cache* | becacheas2 | >=1 | 
+| beinferenceas2  | inference | AS_DISCOVER_URL=tcp://becache<br>nodeservice.local:50000<br>PU=default*  | beinferenceas2  | >=1 | 
 
 ### Cluster with Ignite Cache
 
-| Task Name | Container name | Environment | Service Name  | Number of Service Instances |
+| Task Def Name | Container name | Environment | Service Name  | No of Replicas |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| becachenodetask | cache-node | IGNITE_DISCOVER_URL=becachenodeservice.local PU=cache* FTL/REALM_SERVER=http://<FTL_SERVER_IP>:<FTL_PORT>** | becachenodeservice | >=1 | 
-| beinferencenodetask  | inference-node | IGNITE_DISCOVER_URL=becachenodeservice.local PU=default* FTL/REALM_SERVER=http://<FTL_SERVER_IP>:<FTL_PORT>** | beinferencenodeservice  | >=1 | 
+| becacheignite | cache | IGNITE_DISCOVER_URL=becache<br>nodeservice.local<br> PU=cache*<br> FTL/REALM_SERVER=http://<FTL_SERV<br>ER_IP>:<FTL_PORT>** | becacheignite | >=1 | 
+| beinfignite  | inference | IGNITE_DISCOVER_URL=becache<br>nodeservice.local<br> PU=default*<br> FTL/REALM_SERVER=http://<FTL_SERV<br>ER_IP>:<FTL_PORT>** | beinfignite  | >=1 | 
 
 ### Cluster with FTL Cache
 
-| Task Name | Container name | Environment | Service Name  | Number of Service Instances |
+| Task Def Name | Container name | Environment | Service Name  | No of Replicas |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| becachenodetask | cache-node | PU=cache* FTL/REALM_SERVER=http://<FTL_SERVER_IP>:<FTL_PORT>** | becachenodeservice | >=1 | 
-| beinferencenodetask  | inference-node |  PU=default* FTL/REALM_SERVER=http://<FTL_SERVER_IP>:<FTL_PORT>** | beinferencenodeservice  | >=1 | 
+| becachenodetask | cache | PU=cache*<br> FTL/REALM_SERVER=http://<FTL_SERV<br>ER_IP>:<FTL_PORT>** | becache | >=1 | 
+| beinferencenodetask  | inference |  PU=default*<br> FTL/REALM_SERVER=http://<FTL_SERV<br>ER_IP>:<FTL_PORT>** | beinference  | >=1 | 
 
 
 *If global variables are used for FTL, AS4, Mysql or any other configurations in the Tibco Business application, the values should be passed as Container Environment variables during task creation.
@@ -99,15 +99,15 @@ Hit the application using the below url:
 
 Create RMS task and service using the below table:
 
-| Task Name | Container name | Environment | Service Name  | Number of Service Instances | Container Path |
-| ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
-| rmstask  | rms-node | PU=default* | rmsservice  | >=1 | /opt/tibco/be/6.1/rms/shared/ | 
+| Task Def Name | Container name | Environment | Service Name  | No of Replicas | Container Path |
+| ------------- | ------------- | ------------- | ------------- | ------------- | :-------------: |
+| rms  | rms | PU=default* | rmsservice  | >=1 | /opt/tibco/be/6.1/rms/shared/ | 
 
 Create BE application task and service using the below table:
 
-| Task Name | Container name | Environment | Service Name  | Number of Service Instances | Container Path |
-| ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
-| beinferencenodetask  | inference-node | PU=default* | beinferencenodeservice  | >=1 | /opt/tibco/be/6.1/rms/shared/ |
+| Task Def Name | Container name | Environment | Service Name  | No of Replicas | Container Path |
+| ------------- | ------------- | ------------- | ------------- | ------------- | :-------------: |
+| beinf  | inference | PU=default* | beinfservice  | >=1 | /opt/tibco/be/6.1/rms/shared/ |
 
 #### Test RMS Application
   * Access the Webstudio Url using the created `rmsservice`. Your Webstudio Url will be http://External-IP:8090/WebStudio/. Add the JMX host and port of BE application in the WebStudio deployment settings.
@@ -123,15 +123,15 @@ Create BE application task and service using the below table:
 
 Create TEA server task and service using the below table:
 
-| Task Name | Container name | Environment | Service Name  | Number of Service Instances |
-| ------------- | ------------- | ------------- | ------------- | ------------- |
-| teaservertask  | teaserver-node | PU=default* | teaserverservice  | >=1 |
+| Task Def Name | Container name | Environment | Service Name  | No of Replicas |
+| ------------- | ------------- | ------------- | ------------- | :-------------: |
+| teaserver  | teaserver-node | PU=default* | teaserverservice  | >=1 |
 
 Create TEA agent task and service using the below table:
 
-| Task Name | Container name | Environment | Service Name  | Number of Service Instances | Container Path | ReadOnly |
-| ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
-| teaagenttask  | teaagent-node | BE_TEA_AGENT_AUTO_REGISTER_ENABLE=true, TEA_SERVER_PASSWORD=admin, TEA_SERVER_URL=<TEA_SERVER_URL>, TEA_SERVER_USERNAME=admin | teaagentservice  | 1 | /var/run/docker.sock,<br> /var/run/weave/weave.sock	| true |
+| Task Def Name | Container name | Environment | Service Name  | No of Replicas | Container Path | ReadOnly |
+| ------------- | ------------- | ------------- | ------------- | :-------------: | ------------- | ------------- |
+| teaagent  | teaagent | BE_TEA_AGENT_AUTO_REGISTER_ENABLE=true, TEA_SERVER_PASSWORD=admin, TEA_SERVER_URL=<TEA_SERVER_URL>, TEA_SERVER_USERNAME=admin | teaagentsvc  | 1 | /var/run/docker.sock,<br> /var/run/weave/weave.sock	| true |
 
 Note: 
 * While creating Tea agent task make sure to add mount points for weave and docker using the mentioned container paths with ReadOnly as `true`.
@@ -139,9 +139,9 @@ Note:
 
 Create BE application task and service using the below table:
 
-| Task Name | Container name | Environment | Service Name  | Number of Service Instances |
-| ------------- | ------------- | ------------- | ------------- | ------------- |
-| beinferencenodetask  | inference-node | PU=default* | beinferencenodeservice  | >=1 |
+| Task Def Name | Container name | Environment | Service Name  | No of Replicas |
+| ------------- | ------------- | ------------- | ------------- | :-------------: |
+| beinferencenodetask  | inference | PU=default* | beinferencenodeservice  | >=1 |
 
 Note: Deploy any BE application referring to [Running BE application](Running-BE-on-AWS-Fargate-using-ECS#running-be-application).
 
