@@ -77,8 +77,8 @@ For Shared Nothing application follow:
 
 | Task Def Name | Container name | Environment | Service Name  | No of Replicas |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| becachenodetask | cache | PU=cache*<br> FTL/REALM_SERVER=http://<FTL_SERV<br>ER_IP>:<FTL_PORT>** | becache | >=1 | 
-| beinferencenodetask  | inference |  PU=default*<br> FTL/REALM_SERVER=http://<FTL_SERV<br>ER_IP>:<FTL_PORT>** | beinference  | >=1 | 
+| becacheftl | cache | PU=cache*<br> FTL/REALM_SERVER=http://<FTL_SERV<br>ER_IP>:<FTL_PORT>** | becacheftl | >=1 | 
+| beinferenceftl  | inference |  PU=default*<br> FTL/REALM_SERVER=http://<FTL_SERV<br>ER_IP>:<FTL_PORT>** | beinferenceftl  | >=1 | 
 
 
 *If global variables are used for FTL, AS4, Mysql or any other configurations in the Tibco Business application, the values should be passed as Container Environment variables during task creation.
@@ -141,7 +141,7 @@ Create BE application task and service using the below table:
 
 | Task Def Name | Container name | Environment | Service Name  | No of Replicas |
 | ------------- | ------------- | ------------- | ------------- | :-------------: |
-| beinferencenodetask  | inference | PU=default* | beinferencenodeservice  | >=1 |
+| beinference  | inference | PU=default* | beinference  | >=1 |
 
 Note: Deploy any BE application referring to [Running BE application](Running-BE-on-AWS-Fargate-using-ECS#running-be-application).
 
