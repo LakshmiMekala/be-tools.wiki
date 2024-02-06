@@ -55,27 +55,27 @@ For Shared Nothing application follow:
 
 ### Unclustered
 
-| Task Def Name | Container name | Environment | Service Name  | No of Replicas |
+| Task Def Name | Container name | Environment | Service Name  | Desired Tasks |
 | ------------- | ------------- | ------------- | ------------- | :-------------: |
 | beinmem  | inference | PU=default* | beinmemsvc  | >=1 | 
 
 ### Cluster with Activespaces(2.X) cache
 
-| Task Def Name | Container name | Environment | Service Name  | No of Replicas |
+| Task Def Name | Container name | Environment | Service Name  | Desired Tasks |
 | ------------- | ------------- | ------------- | ------------- | :-------------: | 
 | becacheas2 | cache | AS_DISCOVER_URL=tcp://becache<br>nodeservice.local:50000 <br> PU=cache* | becacheas2 | >=1 | 
 | beinferenceas2  | inference | AS_DISCOVER_URL=tcp://becache<br>nodeservice.local:50000<br>PU=default*  | beinferenceas2  | >=1 | 
 
 ### Cluster with Ignite Cache
 
-| Task Def Name | Container name | Environment | Service Name  | No of Replicas |
+| Task Def Name | Container name | Environment | Service Name  | Desired Tasks |
 | ------------- | ------------- | ------------- | ------------- | :-------------: |
 | becacheignite | cache | IGNITE_DISCOVER_URL=becache<br>nodeservice.local<br> PU=cache*<br> FTL/REALM_SERVER=http://<FTL_SERV<br>ER_IP>:<FTL_PORT>** | becacheignite | >=1 | 
 | beinfignite  | inference | IGNITE_DISCOVER_URL=becache<br>nodeservice.local<br> PU=default*<br> FTL/REALM_SERVER=http://<FTL_SERV<br>ER_IP>:<FTL_PORT>** | beinfignite  | >=1 | 
 
 ### Cluster with FTL Cache
 
-| Task Def Name | Container name | Environment | Service Name  | No of Replicas |
+| Task Def Name | Container name | Environment | Service Name  | Desired Tasks |
 | ------------- | ------------- | ------------- | ------------- | :-------------: |
 | becacheftl | cache | PU=cache*<br> FTL/REALM_SERVER=http://<FTL_SERV<br>ER_IP>:<FTL_PORT>** | becacheftl | >=1 | 
 | beinferenceftl  | inference |  PU=default*<br> FTL/REALM_SERVER=http://<FTL_SERV<br>ER_IP>:<FTL_PORT>** | beinferenceftl  | >=1 | 
@@ -99,13 +99,13 @@ Hit the application using the below url:
 
 Create RMS task and service using the below table:
 
-| Task Def Name | Container name | Environment | Service Name  | No of Replicas | Container Path |
+| Task Def Name | Container name | Environment | Service Name  | Desired Tasks | Container Path |
 | ------------- | ------------- | ------------- | ------------- | :-------------: | ------------- |
 | rms  | rms | PU=default* | rmsservice  | >=1 | /opt/tibco/be/6.1/rms/shared/ | 
 
 Create BE application task and service using the below table:
 
-| Task Def Name | Container name | Environment | Service Name  | No of Replicas | Container Path |
+| Task Def Name | Container name | Environment | Service Name  | Desired Tasks | Container Path |
 | ------------- | ------------- | ------------- | ------------- | :-------------: | ------------- |
 | beinf  | inference | PU=default* | beinfservice  | >=1 | /opt/tibco/be/6.1/rms/shared/ |
 
@@ -123,13 +123,13 @@ Create BE application task and service using the below table:
 
 Create TEA server task and service using the below table:
 
-| Task Def Name | Container name | Environment | Service Name  | No of Replicas |
+| Task Def Name | Container name | Environment | Service Name  | Desired Tasks |
 | ------------- | ------------- | ------------- | ------------- | :-------------: |
 | teaserver  | teaserver-node | PU=default* | teaserverservice  | >=1 |
 
 Create TEA agent task and service using the below table:
 
-| Task Def Name | Container name | Environment | Service Name  | No of Replicas | Container Path | ReadOnly |
+| Task Def Name | Container name | Environment | Service Name  | Desired Tasks | Container Path | ReadOnly |
 | ------------- | ------------- | ------------- | ------------- | :-------------: | ------------- | ------------- |
 | teaagent  | teaagent | BE_TEA_AGENT_AUTO_REGISTER_ENABLE=true, TEA_SERVER_PASSWORD=admin, TEA_SERVER_URL=<TEA_SERVER_URL>, TEA_SERVER_USERNAME=admin | teaagentsvc  | 1 | /var/run/docker.sock,<br> /var/run/weave/weave.sock	| true |
 
@@ -139,7 +139,7 @@ Note:
 
 Create BE application task and service using the below table:
 
-| Task Def Name | Container name | Environment | Service Name  | No of Replicas |
+| Task Def Name | Container name | Environment | Service Name  | Desired Tasks |
 | ------------- | ------------- | ------------- | ------------- | :-------------: |
 | beinference  | inference | PU=default* | beinference  | >=1 |
 
