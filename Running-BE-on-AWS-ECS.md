@@ -134,6 +134,8 @@ Create TEA agent task and service using the below table:
 | teaagent  | teaagent | BE_TEA_AGENT_AUTO_REGISTER_ENABLE=true, TEA_SERVER_PASSWORD=admin, TEA_SERVER_URL=<TEA_SERVER_URL>, TEA_SERVER_USERNAME=admin | teaagentsvc  | 1 | /var/run/docker.sock,<br> /var/run/weave/weave.sock	| true |
 
 Note: 
+* Add 8777 port in Port Mappings for Tea Server task.
+* Set Soft limit as 700 and port mapping for 9777 in the container.
 * While creating Tea agent task make sure to add mount points for weave and docker using the mentioned container paths with ReadOnly as `true`.
 * Set Soft limit as 700 and port mapping for JMX Port(Ex:5566) in the container.
 
